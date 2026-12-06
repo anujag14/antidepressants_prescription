@@ -1,8 +1,8 @@
 """
-💊 NHS Antidepressant Prescribing — Trends, Drivers & Forecasts
+💊 NHS Antidepressant Prescribing: Trends, Drivers & Forecasts
 Author: Anuja Gaikwad · MSc Data Science (Distinction), Coventry University
 
-Data: NHSBSA Prescription Cost Analysis (PCA), England, Jan 2021 – Oct 2024, by NHS region and drug.
+Data: NHSBSA Prescription Cost Analysis (PCA), England, Jan 2021 to Oct 2024, by NHS region and drug.
 Contains public sector information licensed under the Open Government Licence v3.0.
 """
 
@@ -124,7 +124,7 @@ df = load()
 MONTHS = df["date"].nunique()
 LAST = df["date"].max()
 WD = working_days(df["date"].min(), LAST + pd.DateOffset(months=13))
-JO = df[df["date"].dt.month <= 10]  # like-for-like Jan–Oct, because 2024 ends in October
+JO = df[df["date"].dt.month <= 10]  # like-for-like Jan-Oct, because 2024 ends in October
 REGIONS = sorted(df["REGION"].unique())
 DRUGS_BY_ITEMS = df.groupby("SHORT")["ITEMS"].sum().sort_values(ascending=False).index.tolist()
 
@@ -139,24 +139,24 @@ cost_chg = lfl.loc[2024, "COST"] / lfl.loc[2021, "COST"] - 1
 # ─────────────────────────────── Sidebar ───────────────────────────────
 with st.sidebar:
     st.markdown("## 💊 NHS Prescribing")
-    st.markdown("**Anuja Gaikwad**  \nMSc Data Science — Distinction  \nCoventry University")
+    st.markdown("**Anuja Gaikwad**  \nMSc Data Science, Distinction  \nCoventry University")
     st.markdown("---")
     st.markdown("**Dataset**")
-    st.caption("NHSBSA Prescription Cost Analysis — antidepressants (BNF 4.3), England")
-    st.markdown(f"- {len(df):,} region × drug × month rows\n- {MONTHS} months: Jan 2021 – Oct 2024\n"
+    st.caption("NHSBSA Prescription Cost Analysis: antidepressants (BNF 4.3), England")
+    st.markdown(f"- {len(df):,} region × drug × month rows\n- {MONTHS} months: Jan 2021 to Oct 2024\n"
                 f"- 7 NHS regions · {df['DRUG'].nunique()} drugs\n- {df['ITEMS'].sum() / 1e6:,.0f}m items · "
                 f"{gbp(df['COST'].sum(), 0)}")
     st.markdown("---")
-    st.markdown("[📂 GitHub repo](https://github.com/anujag14/antidepressants_prescription)  \n"
-                "[🔗 LinkedIn](https://www.linkedin.com/in/anujagaikwad)  \n"
-                "[📊 NHSBSA Open Data](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data)")
+    st.markdown("📂 [GitHub repo](https://github.com/anujag14/antidepressants_prescription)  \n"
+                "🔗 [LinkedIn](https://www.linkedin.com/in/anujagaikwad)  \n"
+                "📊 [NHSBSA Open Data](https://opendata.nhsbsa.net/dataset/prescription-cost-analysis-pca-monthly-data)")
 
 # ─────────────────────────────── Hero ───────────────────────────────
 st.markdown("""
 <div class="hero">
-  <h1>💊 NHS Antidepressant Prescribing — Trends, Drivers & Forecasts</h1>
+  <h1>💊 NHS Antidepressant Prescribing: Trends, Drivers & Forecasts</h1>
   <p>Four years of real NHS England prescribing data: what is driving volume and cost, how regions differ,
-  and what the next 12 months are likely to bring — with time-series forecasting, machine learning,
+  and what the next 12 months are likely to bring, using time-series forecasting, machine learning,
   SHAP explanations and a live budget planner.</p>
   <span class="tag">NHSBSA open data</span><span class="tag">Time-series forecasting</span>
   <span class="tag">SARIMAX · Holt-Winters</span><span class="tag">XGBoost + SHAP</span>
@@ -167,8 +167,8 @@ st.markdown("""
 c = st.columns(5)
 kpi(c[0], f"{df['ITEMS'].sum() / 1e6:,.0f}m", "Items prescribed", f"{MONTHS} months · 7 regions")
 kpi(c[1], gbp(df["COST"].sum(), 0), "Total cost", "net ingredient cost")
-kpi(c[2], f"{items_chg:+.1%}", "Volume change", "Jan–Oct 2024 vs 2021", "up")
-kpi(c[3], f"{cost_chg:+.1%}", "Cost change", "Jan–Oct 2024 vs 2021", "down")
+kpi(c[2], f"{items_chg:+.1%}", "Volume change", "Jan-Oct 2024 vs 2021", "up")
+kpi(c[3], f"{cost_chg:+.1%}", "Cost change", "Jan-Oct 2024 vs 2021", "down")
 kpi(c[4], f"£{lfl.loc[2021, 'CPI']:.2f} → £{lfl.loc[2024, 'CPI']:.2f}", "Cost per item", "2021 → 2024", "amber")
 
 LOGOS = [("🏥 NHS England", NHS_BLUE), ("🐍 Python", "#3776AB"), ("🐼 Pandas", "#150458"),
@@ -194,20 +194,20 @@ with tabs[0]:
         st.markdown('<div class="section">Key findings</div>', unsafe_allow_html=True)
         st.markdown(f"""
 - **More prescriptions, lower spend.** Items rose **{items_chg:+.1%}** while cost fell **{cost_chg:+.1%}**
-  (Jan–Oct 2024 vs 2021) — the average cost per item dropped from **£{lfl.loc[2021, 'CPI']:.2f}** to
+  (Jan-Oct 2024 vs 2021), and the average cost per item dropped from **£{lfl.loc[2021, 'CPI']:.2f}** to
   **£{lfl.loc[2024, 'CPI']:.2f}**.
 - **Sertraline drives both stories.** It is the most-prescribed antidepressant
   ({sert['ITEMS'].sum() / 1e6:,.0f}m items), and its cost per item fell from **£{sert_cpi[2021]:.2f}** to
-  **£{sert_cpi[2022]:.2f}** between 2021 and 2022 — accounting for **{gbp(-cost_drivers['Sertraline'])}** of savings.
+  **£{sert_cpi[2022]:.2f}** between 2021 and 2022, accounting for **{gbp(-cost_drivers['Sertraline'])}** of savings.
 - **Venlafaxine is the biggest cost riser** (**{gbp(cost_drivers.max())}**), with the highest cost per item
   among the high-volume drugs.
-- **Regional growth is uneven** — {reg_growth.idxmax()} **{reg_growth.max():+.1%}** vs
+- **Regional growth is uneven**: {reg_growth.idxmax()} **{reg_growth.max():+.1%}** vs
   {reg_growth.idxmin()} **{reg_growth.min():+.1%}**.
 - **Working days matter.** Monthly volume tracks the number of GP working days: adding them to the same
   seasonal ARIMA model cuts its 10-month forecast error from **4.0% to 1.4%**.
 """)
-        st.markdown('<div class="warn">⚠️ <b>Data note:</b> 2024 only covers January–October. Comparing full-year '
-                    'totals would wrongly suggest a fall in 2024, so this app compares <b>Jan–Oct</b> periods '
+        st.markdown('<div class="warn">⚠️ <b>Data note:</b> 2024 only covers January to October. Comparing full-year '
+                    'totals would wrongly suggest a fall in 2024, so this app compares <b>Jan-Oct</b> periods '
                     '(like-for-like) or monthly averages.</div>', unsafe_allow_html=True)
     with r:
         st.markdown('<div class="section">Volume up, cost down</div>', unsafe_allow_html=True)
@@ -218,13 +218,13 @@ with tabs[0]:
                                      text=[f"{v:.0f}" for v in idx[col]], textposition="top center",
                                      line=dict(color=colr, width=3), marker=dict(size=9)))
         fig.add_hline(y=100, line_dash="dash", line_color=GREY)
-        fig.update_layout(title="Index, Jan–Oct 2021 = 100", xaxis=dict(tickmode="array", tickvals=idx.index),
+        fig.update_layout(title="Index, Jan-Oct 2021 = 100", xaxis=dict(tickmode="array", tickvals=idx.index),
                           yaxis_title="index")
         st.plotly_chart(style(fig, 380), width="stretch")
 
 # ─────────────────────────────── National trends ───────────────────────────────
 with tabs[1]:
-    st.markdown('<div class="section">Monthly items and cost — England</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section">Monthly items and cost: England</div>', unsafe_allow_html=True)
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     fig.add_trace(go.Bar(x=nat.index, y=nat.ITEMS, name="Items", marker_color=LIGHT_BLUE, opacity=.8), secondary_y=False)
     fig.add_trace(go.Scatter(x=nat.index, y=nat.COST, name="Cost (£)", line=dict(color=RED, width=3)), secondary_y=True)
@@ -244,7 +244,7 @@ with tabs[1]:
                          text=[f"{v / 1e6:.1f}m" for v in lf.ITEMS], textposition="outside"), secondary_y=False)
     fig.add_trace(go.Scatter(x=lf.YEAR, y=lf.COST, name="Cost", mode="lines+markers",
                              line=dict(color=RED, width=3), marker=dict(size=10)), secondary_y=True)
-    fig.update_layout(title="Like-for-like totals (Jan–Oct each year)", xaxis=dict(tickvals=lf.YEAR))
+    fig.update_layout(title="Like-for-like totals (Jan-Oct each year)", xaxis=dict(tickvals=lf.YEAR))
     fig.update_yaxes(tickprefix="£", secondary_y=True)
     r.plotly_chart(style(fig, 360), width="stretch")
 
@@ -258,13 +258,13 @@ with tabs[1]:
     l.plotly_chart(style(fig, 380), width="stretch")
     nn["Items per working day"] = nn.ITEMS / nn.WD
     fig = px.line(nn, x="date", y="Items per working day", markers=True,
-                  title="Items per working day — the underlying trend, without calendar noise")
+                  title="Items per working day: the underlying trend, without calendar noise")
     fig.update_traces(line_color=GREEN, line_width=3)
     r.plotly_chart(style(fig, 380), width="stretch")
     heat = nat.assign(Year=nat.index.year, Month=nat.index.strftime("%b")).pivot_table(
         index="Year", columns="Month", values="ITEMS")[pd.date_range("2024-01-01", periods=12, freq="MS").strftime("%b")]
     fig = px.imshow(heat / 1e6, text_auto=".2f", aspect="auto", color_continuous_scale="Blues",
-                    title="Items (millions) by month and year — note the short-February dip")
+                    title="Items (millions) by month and year: note the short-February dip")
     st.plotly_chart(style(fig, 300), width="stretch")
 
 # ─────────────────────────────── Regional ───────────────────────────────
@@ -285,14 +285,14 @@ with tabs[2]:
     gl = g.melt(id_vars="REGION", var_name="Measure", value_name="Change")
     fig = px.bar(gl, x="Change", y="REGION", color="Measure", barmode="group", orientation="h",
                  color_discrete_map={"Items growth": NHS_BLUE, "Cost change": RED},
-                 text=gl.Change.map(lambda v: f"{v:+.1%}"), title="Change, Jan–Oct 2024 vs 2021")
+                 text=gl.Change.map(lambda v: f"{v:+.1%}"), title="Change, Jan-Oct 2024 vs 2021")
     fig.update_xaxes(tickformat=".0%")
     l.plotly_chart(style(fig, 420), width="stretch")
     share = JO[JO.YEAR == 2024].groupby("REGION").agg(Items=("ITEMS", "sum"), Cost=("COST", "sum")).reset_index()
     share["Cost per item"] = share.Cost / share.Items
     fig = px.scatter(share, x="Items", y="Cost per item", size="Cost", color="REGION", text="REGION",
                      color_discrete_sequence=PALETTE, size_max=60,
-                     title="2024 (Jan–Oct): volume vs cost per item (bubble = total cost)")
+                     title="2024 (Jan-Oct): volume vs cost per item (bubble = total cost)")
     fig.update_traces(textposition="top center")
     fig.update_layout(showlegend=False)
     fig.update_yaxes(tickprefix="£")
@@ -304,7 +304,7 @@ with tabs[2]:
            .groupby(["REGION", "Drug"]).ITEMS.sum().reset_index())
     mix["Share"] = mix.ITEMS / mix.groupby("REGION").ITEMS.transform("sum")
     fig = px.bar(mix, x="Share", y="REGION", color="Drug", orientation="h", color_discrete_sequence=PALETTE,
-                 category_orders={"Drug": top8 + ["Other"]}, title="Share of items by drug, 2024 (Jan–Oct)")
+                 category_orders={"Drug": top8 + ["Other"]}, title="Share of items by drug, 2024 (Jan-Oct)")
     fig.update_xaxes(tickformat=".0%")
     st.plotly_chart(style(fig, 400), width="stretch")
     st.caption("Population sizes differ between regions, so totals reflect both population and prescribing "
@@ -312,7 +312,7 @@ with tabs[2]:
 
 # ─────────────────────────────── Drug explorer ───────────────────────────────
 with tabs[3]:
-    st.markdown('<div class="section">Top drugs by volume vs by cost (Jan 2021 – Oct 2024)</div>',
+    st.markdown('<div class="section">Top drugs by volume vs by cost (Jan 2021 to Oct 2024)</div>',
                 unsafe_allow_html=True)
     tot = df.groupby("SHORT")[["ITEMS", "COST"]].sum()
     l, r = st.columns(2)
@@ -325,7 +325,7 @@ with tabs[3]:
                  color_discrete_sequence=[RED], title="Top 10 by cost")
     r.plotly_chart(style(fig, 420).update_layout(yaxis_title="", xaxis_title="cost (£)"), width="stretch")
 
-    st.markdown('<div class="section">What drove the change? (Jan–Oct 2024 vs 2021)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section">What drove the change? (Jan-Oct 2024 vs 2021)</div>', unsafe_allow_html=True)
     l, r = st.columns(2)
     for col, measure, colr_up, title in [(l, "COST", RED, "Cost change by drug (£)"),
                                          (r, "ITEMS", NHS_BLUE, "Items change by drug")]:
@@ -358,7 +358,7 @@ with tabs[3]:
         "first 12 vs last 12 months", "amber")
     dl = dd[dd.date.dt.month <= 10].groupby("YEAR").ITEMS.sum()
     kpi(k[3], f"{dl.get(2024, 0) / dl.get(2021, 1) - 1:+.1%}" if dl.get(2021, 0) else "n/a",
-        "Volume change", "Jan–Oct 2024 vs 2021", "up")
+        "Volume change", "Jan-Oct 2024 vs 2021", "up")
     l, r = st.columns(2)
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     fig.add_trace(go.Bar(x=dn.index, y=dn.ITEMS, name="Items", marker_color=LIGHT_BLUE), secondary_y=False)
@@ -420,7 +420,7 @@ with tabs[4]:
                              fill="toself", fillcolor="rgba(0,94,184,.15)", line=dict(width=0), name="95% interval"))
     fig.add_trace(go.Scatter(x=fc.index, y=fc.forecast, name="Forecast (SARIMAX + working days)",
                              line=dict(color=NHS_BLUE, width=3, dash="dash")))
-    fig.update_layout(title=f"{level} · {fdrug} · {measure} — 12-month forecast", hovermode="x unified")
+    fig.update_layout(title=f"{level} · {fdrug} · {measure}: 12-month forecast", hovermode="x unified")
     if measure != "Items":
         fig.update_yaxes(tickprefix="£")
     st.plotly_chart(style(fig, 460), width="stretch")
@@ -429,8 +429,8 @@ with tabs[4]:
     nxt12 = fc.forecast.sum()
     last12 = y[-12:].sum()
     fmt = (lambda v: gbp(v)) if measure != "Items" else (lambda v: f"{v / 1e6:,.2f}m")
-    kpi(k[0], fmt(nxt12), "Next 12 months (forecast)", f"{fc.index[0]:%b %Y} – {fc.index[-1]:%b %Y}")
-    kpi(k[1], fmt(last12), "Last 12 months (actual)", f"{y.index[-12]:%b %Y} – {y.index[-1]:%b %Y}")
+    kpi(k[0], fmt(nxt12), "Next 12 months (forecast)", f"{fc.index[0]:%b %Y} to {fc.index[-1]:%b %Y}")
+    kpi(k[1], fmt(last12), "Last 12 months (actual)", f"{y.index[-12]:%b %Y} to {y.index[-1]:%b %Y}")
     kpi(k[2], f"{nxt12 / last12 - 1:+.1%}", "Expected change", "", "up" if nxt12 > last12 else "down")
     best = min(mape, key=mape.get)
     kpi(k[3], f"{mape[best]:.1f}%", "Best back-test error (MAPE)", best, "amber")
@@ -492,7 +492,7 @@ with tabs[5]:
     mape_ml = np.mean(np.abs(natp.pred / natp.ITEMS - 1)) * 100
     mape_naive = np.mean(np.abs(natp["Items last month"] / natp.ITEMS - 1)) * 100
     k = st.columns(4)
-    kpi(k[0], f"{mape_ml:.1f}%", "XGBoost error (national)", "Jan–Oct 2024, next-month", "up")
+    kpi(k[0], f"{mape_ml:.1f}%", "XGBoost error (national)", "Jan-Oct 2024, next-month", "up")
     kpi(k[1], f"{mape_naive:.1f}%", "Naive error", "'same as last month'", "down")
     kpi(k[2], f"{te_ml.REGION.nunique() * te_ml.DRUG.nunique():,}", "Series modelled", "7 regions × drugs")
     kpi(k[3], f"{len(te_ml):,}", "Test predictions", "2024 region-drug-months")
@@ -517,20 +517,20 @@ with tabs[5]:
                       for j, f in enumerate(FEATS)])
     fig = px.scatter(bees, x="SHAP", y="pos", color="Feature value", hover_data=["Feature", "Region", "Drug"],
                      color_continuous_scale=[[0, "#008BFB"], [.5, "#9B59B6"], [1, "#FF0051"]],
-                     title="SHAP summary — each dot is one region-drug-month (red = high feature value)")
+                     title="SHAP summary: each dot is one region-drug-month (red = high feature value)")
     fig.update_traces(marker=dict(size=3.5, opacity=.6))
     fig.update_yaxes(tickvals=list(range(len(order))), ticktext=order, title="")
     fig.add_vline(x=0, line_color=GREY)
     st.plotly_chart(style(fig, 470), width="stretch")
     st.markdown('<div class="note">The recent-history features dominate SHAP because they carry each series\' '
-                'size — a London sertraline series is thousands of times larger than a rare drug in one region. '
+                'size: a London sertraline series is thousands of times larger than a rare drug in one region. '
                 'Calendar effects such as working days are small per series but consistent; at national level '
                 'they matter much more (see the Forecasting tab, where they cut error from about 4% to 1.4%).'
                 '</div>', unsafe_allow_html=True)
 
 # ─────────────────────────────── Budget planner ───────────────────────────────
 with tabs[6]:
-    st.markdown('<div class="section">💷 Budget scenario planner — next 12 months</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section">💷 Budget scenario planner: next 12 months</div>', unsafe_allow_html=True)
     st.caption("Forecast volume per drug (SARIMAX with working days), multiply by recent cost per item, then "
                "apply your own scenario assumptions.")
     a, b = st.columns([1, 2])
@@ -589,7 +589,7 @@ with tabs[6]:
 
 # ─────────────────────────────── Anomalies ───────────────────────────────
 with tabs[7]:
-    st.markdown('<div class="section">🚨 Unusual months — anomaly detection</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section">🚨 Unusual months: anomaly detection</div>', unsafe_allow_html=True)
     st.caption("Each month is compared with the median of the surrounding five months; months that deviate far "
                "more than usual (robust z-score) are flagged as anomalies.")
     a, b, c_ = st.columns(3)
@@ -640,10 +640,10 @@ with tabs[7]:
         cnt = sp.groupby("Month").size().reset_index(name="Flags")
         cnt["d"] = pd.to_datetime(cnt.Month, format="%b %Y")
         fig = px.bar(cnt.sort_values("d"), x="Month", y="Flags", color_discrete_sequence=[RED],
-                     title="Flags per month — clusters point to national price events")
+                     title="Flags per month: clusters point to national price events")
         r.plotly_chart(style(fig, 380), width="stretch")
     st.markdown('<div class="note">When the same drug spikes in all seven regions in the same month, the cause is '
-                'national — typically a supply problem and a temporary price concession — rather than a local '
+                'national (typically a supply problem and a temporary price concession) rather than a local '
                 'prescribing issue. That distinction tells a medicines-optimisation team where to look.</div>',
                 unsafe_allow_html=True)
 
@@ -651,21 +651,21 @@ with tabs[7]:
 with tabs[8]:
     st.markdown('<div class="section">Data</div>', unsafe_allow_html=True)
     st.markdown(f"""
-- **Source:** NHS Business Services Authority (NHSBSA) — *Prescription Cost Analysis (PCA)* monthly open data,
+- **Source:** NHS Business Services Authority (NHSBSA): *Prescription Cost Analysis (PCA)* monthly open data,
   antidepressant drugs (BNF section 4.3), aggregated by NHS region, as prepared for the NHS England *Digdata*
   programme. Contains public sector information licensed under the Open Government Licence v3.0.
-- **Coverage:** {MONTHS} months (Jan 2021 – Oct 2024), 7 NHS regions, {df['DRUG'].nunique()} chemical substances,
+- **Coverage:** {MONTHS} months (Jan 2021 to Oct 2024), 7 NHS regions, {df['DRUG'].nunique()} chemical substances,
   {len(df):,} rows. **ITEMS** = number of prescription items dispensed; **COST** = net ingredient cost (£).
-- **Like-for-like comparisons:** 2024 ends in October, so year-on-year comparisons use January–October.
+- **Like-for-like comparisons:** 2024 ends in October, so year-on-year comparisons use January to October.
 """)
     st.markdown('<div class="section">Methods</div>', unsafe_allow_html=True)
     st.markdown("""
-- **Working days:** weekdays minus England bank holidays per month (`holidays` package) — the main driver of
+- **Working days:** weekdays minus England bank holidays per month (`holidays` package), the main driver of
   month-to-month variation in dispensing volume.
 - **Forecasting:** seasonal naive, Holt-Winters (additive trend + seasonality) and SARIMAX(1,1,1)(0,1,1)₁₂ with
   working days as an external regressor; evaluated on the last 10 months held out (MAPE).
 - **Machine learning:** one XGBoost model across all region × drug series with lag, rolling-mean, calendar and
-  working-day features (log target), trained on 2022–2023 and tested on Jan–Oct 2024; explained with SHAP.
+  working-day features (log target), trained on 2022 to 2023 and tested on Jan-Oct 2024; explained with SHAP.
 - **Anomalies:** deviation from a centred 5-month rolling median, scaled by the median absolute deviation
   (robust z-score).
 - **Budget planner:** per-drug SARIMAX volume forecast × recent 6-month cost per item, with user scenario
